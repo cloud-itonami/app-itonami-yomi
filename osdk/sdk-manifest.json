@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yomi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiYomi",
+  "ontologySha256": "f1318626d2e4e484d05b77fe2c6cb71f17adb65f89a93718266e0718c993c8b9",
+  "ontologyMetadataSha256": "0eca863662f3babebdb91723c0f8e78f1ca9e21ec86fd7b8e6ebe1db5fa5ab4e",
+  "sdkTreeSha256": "425b14abcbac0d4fe5b91e2764ad278a9ac1e6c3e37132a5b7afe63351d096e3",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ab9d5d1b8110ea7d28f784cdb9eb9eb37ce5db994e47eebd9ba4e14242420191"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b2981ed0a5367f0f4a432948d5038e7a0d6f8355141bace02789176841c88ab1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b50cbf35b6a39a3d68f72e9102c6f7c802506b9be9bae472cef534acae82c7aa"
+    },
+    {
+      "path": "sdk/ontology/actions/assertStoreDatom.ts",
+      "sha256": "5fef69ce092779c47512f25d7d40c4979503d0f96af88c4ac0f693b5b592693a"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestMirrorEntry.ts",
+      "sha256": "4d22555fa5cc0718953ffd12b290337d8c529df318744ed078dcb099fdc8dd4a"
+    },
+    {
+      "path": "sdk/ontology/actions/publishAssessment.ts",
+      "sha256": "798329568027e55a71ff67a943041beca3e7b315aa5861748ab2e32d87f07603"
+    },
+    {
+      "path": "sdk/ontology/actions/synthesizeAssessment.ts",
+      "sha256": "a96d752ecea6c199fbc9693ceceeb9356118ae753038a9c6146e9e8bbae72a34"
+    },
+    {
+      "path": "sdk/ontology/actions/updateGovernorPolicy.ts",
+      "sha256": "5d0fc433445ae5105e51f9f69c7285b1cb59b4fba684500d815d27294e32f6b2"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ea410520cc43d369e27b06984b102d18e7ebfd9048f411eaf904876ead430220"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "af14687b309bed6c80399b1ee88cdbef4eb904c5edadd267cded9a526df3bc48"
+    },
+    {
+      "path": "sdk/ontology/objects/IntelAssessment.ts",
+      "sha256": "d03bd93355d601e1fce33402671e754cf495298b9b4bf5d1a1723d1a2e0f33a3"
+    },
+    {
+      "path": "sdk/ontology/objects/IntelBufferEntry.ts",
+      "sha256": "42cb0d84c1b0bd7e767f53425de684f7f3231973b8fdd61713a0921ab1fe6d74"
+    },
+    {
+      "path": "sdk/ontology/objects/IntelGovernorPolicy.ts",
+      "sha256": "08f7aa90397e467afb704d7bf4cc012c47ad3eb57b20fb5a6bc9e477b30b7c2d"
+    },
+    {
+      "path": "sdk/ontology/objects/KawarabanMirror.ts",
+      "sha256": "721d449acbacfe977865d979ed257f5e1e956c80a6310f7447dc10219eded1bc"
+    },
+    {
+      "path": "sdk/ontology/objects/StoreDatomRecord.ts",
+      "sha256": "334301543eab5cc8dfea2f4c0b88df13c0a3cb6008c0708b955c0b5d28c3c2c7"
+    },
+    {
+      "path": "sdk/ontology/objects/SynthesisPhase.ts",
+      "sha256": "de696931745304b8694241e4b4bc9a1d969936ddef42aba5bfb33b4148893171"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
