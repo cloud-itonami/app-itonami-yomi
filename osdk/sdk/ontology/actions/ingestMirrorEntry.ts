@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestMirrorEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    bufferDepth: {
+      displayName: 'BufferDepth';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,14 +59,32 @@ export namespace ingestMirrorEntry {
       nullable: false;
       type: 'timestamp';
     };
+    mirrorEntryId: {
+      displayName: 'MirrorEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     rawText: {
       displayName: 'RawText';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sourceMirrorId: {
-      displayName: 'SourceMirrorId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceUri: {
+      displayName: 'SourceUri';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,18 +101,16 @@ export namespace ingestMirrorEntry {
       nullable: false;
       type: 'string';
     };
-    wordCount: {
-      displayName: 'WordCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Capture a raw news item from a Kawaraban mirror into the internal Intel buffer, never writing to the public Datom log.
+   * Ingest a new Kawaraban mirror entry into the Yomi internal intelligence buffer.
    */
   export interface Params {
+    readonly bufferDepth?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -95,21 +123,25 @@ export namespace ingestMirrorEntry {
 
     readonly ingestedAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly mirrorEntryId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly rawText: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceMirrorId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceUri: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly wordCount?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Capture a raw news item from a Kawaraban mirror into the internal Intel buffer, never writing to the public Datom log.
+     * Ingest a new Kawaraban mirror entry into the Yomi internal intelligence buffer.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestMirrorEntry.Params,
@@ -124,28 +156,32 @@ export namespace ingestMirrorEntry {
 }
 
 /**
- * Capture a raw news item from a Kawaraban mirror into the internal Intel buffer, never writing to the public Datom log.
+ * Ingest a new Kawaraban mirror entry into the Yomi internal intelligence buffer.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"integer">} [bufferDepth]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} ingestedAt
+ * @param {ActionParam.PrimitiveType<"string">} [mirrorEntryId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} rawText
- * @param {ActionParam.PrimitiveType<"string">} sourceMirrorId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceUri
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [wordCount]
  */
 export interface ingestMirrorEntry extends ActionDefinition<ingestMirrorEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestMirrorEntry';
-    description: 'Capture a raw news item from a Kawaraban mirror into the internal Intel buffer, never writing to the public Datom log.';
+    description: 'Ingest a new Kawaraban mirror entry into the Yomi internal intelligence buffer.';
     displayName: 'Ingest Mirror Entry';
     modifiedEntities: {
       IntelBufferEntry: {

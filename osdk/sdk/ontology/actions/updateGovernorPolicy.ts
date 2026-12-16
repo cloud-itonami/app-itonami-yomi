@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateGovernorPolicy {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     catastropheVetoEnabled: {
       displayName: 'CatastropheVetoEnabled';
       multiplicity: false;
@@ -56,11 +62,23 @@ export namespace updateGovernorPolicy {
     minPriorityThreshold: {
       displayName: 'MinPriorityThreshold';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     policyVersion: {
       displayName: 'PolicyVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -80,9 +98,11 @@ export namespace updateGovernorPolicy {
   };
 
   /**
-   * Revise the IntelGovernor policy thresholds for credibility, priority, and catastrophe-veto gating.
+   * Update the IntelGovernor policy including egress posture, thresholds, and catastrophe-veto settings.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly catastropheVetoEnabled: ActionParam.PrimitiveType<'boolean'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -97,9 +117,13 @@ export namespace updateGovernorPolicy {
 
     readonly minCredibilityThreshold: ActionParam.PrimitiveType<'double'>;
 
-    readonly minPriorityThreshold: ActionParam.PrimitiveType<'double'>;
+    readonly minPriorityThreshold?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly policyVersion?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly policyVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace updateGovernorPolicy {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Revise the IntelGovernor policy thresholds for credibility, priority, and catastrophe-veto gating.
+     * Update the IntelGovernor policy including egress posture, thresholds, and catastrophe-veto settings.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateGovernorPolicy.Params,
@@ -124,12 +148,13 @@ export namespace updateGovernorPolicy {
 }
 
 /**
- * Revise the IntelGovernor policy thresholds for credibility, priority, and catastrophe-veto gating.
+ * Update the IntelGovernor policy including egress posture, thresholds, and catastrophe-veto settings.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"boolean">} catastropheVetoEnabled
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -137,15 +162,17 @@ export namespace updateGovernorPolicy {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"double">} minCredibilityThreshold
- * @param {ActionParam.PrimitiveType<"double">} minPriorityThreshold
- * @param {ActionParam.PrimitiveType<"string">} [policyVersion]
+ * @param {ActionParam.PrimitiveType<"double">} [minPriorityThreshold]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} policyVersion
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface updateGovernorPolicy extends ActionDefinition<updateGovernorPolicy.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateGovernorPolicy';
-    description: 'Revise the IntelGovernor policy thresholds for credibility, priority, and catastrophe-veto gating.';
+    description: 'Update the IntelGovernor policy including egress posture, thresholds, and catastrophe-veto settings.';
     displayName: 'Update Governor Policy';
     modifiedEntities: {
       IntelGovernorPolicy: {
