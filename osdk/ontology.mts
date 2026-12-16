@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,96 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-yomi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objKawarabanMirror = defineObject({
-  apiName: "KawarabanMirror",
-  displayName: "Kawaraban Mirror",
-  pluralDisplayName: "Kawaraban Mirrors",
-  description: "A news mirror feed subscribed to by Yomi, representing the medium through which raw world events are ingested.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    mirrorUri: str(),
-    ingestionIntervalMs: int(),
-    isActive: bool(),
-    lastSyncedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objIntelBufferEntry = defineObject({
   apiName: "IntelBufferEntry",
   displayName: "Intel Buffer Entry",
   pluralDisplayName: "Intel Buffer Entrys",
-  description: "A single raw news item held exclusively in Yomi's internal buffer, never exposed in the public Datom log.",
+  description: "A raw news item ingested from the kawaraban mirror into Yomi's internal buffer, never exposed in the public Datom log.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    sourceUri: str(),
     rawText: str(),
-    sourceMirrorId: str(),
     ingestedAt: ts(),
-    wordCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    mirrorEntryId: str(),
+    bufferDepth: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -141,10 +166,14 @@ export const objIntelAssessment = defineObject({
     priorityScore: dbl(),
     publishedAt: ts(),
     isPublished: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    synthesisPhaseId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -152,22 +181,25 @@ export const objIntelAssessment = defineObject({
 
 export const objIntelGovernorPolicy = defineObject({
   apiName: "IntelGovernorPolicy",
-  displayName: "IntelGovernor Policy",
-  pluralDisplayName: "IntelGovernor Policys",
-  description: "The governance policy configuration that bounds Yomi's autonomous publication behavior via credibility, priority, and catastrophe-veto gates.",
+  displayName: "Intel Governor Policy",
+  pluralDisplayName: "Intel Governor Policys",
+  description: "Governance policy governing the IntelGovernor's execution bounds, egress posture, and catastrophe-veto content scan.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    policyVersion: str(),
+    catastropheVetoEnabled: bool(),
     minCredibilityThreshold: dbl(),
     minPriorityThreshold: dbl(),
-    catastropheVetoEnabled: bool(),
-    policyVersion: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,7 +209,7 @@ export const objSynthesisPhase = defineObject({
   apiName: "SynthesisPhase",
   displayName: "Synthesis Phase",
   pluralDisplayName: "Synthesis Phases",
-  description: "A discrete phase in the Intel-LLM synthesis pipeline, tracking the progression of assessment generation.",
+  description: "A discrete phase in the synthesis pipeline that transforms buffer entries into candidate assessments.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -186,11 +218,15 @@ export const objSynthesisPhase = defineObject({
     phaseName: str(),
     startedAt: ts(),
     completedAt: ts(),
-    isSuccessful: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    status: str(),
+    entriesProcessed: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -200,29 +236,57 @@ export const objStoreDatomRecord = defineObject({
   apiName: "StoreDatomRecord",
   displayName: "Store Datom Record",
   pluralDisplayName: "Store Datom Records",
-  description: "A record in the kotoba Datom log representing persisted state for Yomi's internal store operations.",
+  description: "A record in the public Datom log (G4) representing committed state assertions from the Yomi organism.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    datomKey: str(),
-    datomValue: str(),
+    datomCid: str(),
     assertedAt: ts(),
-    retracted: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isCommitted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkMirrorIngestsBufferEntry = defineLink({
-  apiName: "mirrorIngestsBufferEntry",
+export const objKawarabanMirrorEntry = defineObject({
+  apiName: "KawarabanMirrorEntry",
+  displayName: "Kawaraban Mirror Entry",
+  pluralDisplayName: "Kawaraban Mirror Entrys",
+  description: "A mirrored news item from the Kawaraban medium that Yomi subscribes to for intelligence ingestion.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    mirrorUri: str(),
+    mirroredAt: ts(),
+    headline: str(),
+    category: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkMirroredByBuffer = defineLink({
+  apiName: "mirroredByBuffer",
   one: {
-    object: objKawarabanMirror,
+    object: objKawarabanMirrorEntry,
     metadata: {
       apiName: "bufferEntries",
       displayName: "bufferEntries",
@@ -233,117 +297,163 @@ export const linkMirrorIngestsBufferEntry = defineLink({
   toMany: {
     object: objIntelBufferEntry,
     metadata: {
-      apiName: "sourceMirror",
-      displayName: "sourceMirror",
-      pluralDisplayName: "sourceMirror",
+      apiName: "mirrorEntry",
+      displayName: "mirrorEntry",
+      pluralDisplayName: "mirrorEntry",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkBufferEntryYieldsAssessment = defineLink({
-  apiName: "bufferEntryYieldsAssessment",
-  one: {
-    object: objIntelBufferEntry,
-    metadata: {
-      apiName: "assessments",
-      displayName: "assessments",
-      pluralDisplayName: "assessments",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objIntelAssessment,
-    metadata: {
-      apiName: "sourceBufferEntry",
-      displayName: "sourceBufferEntry",
-      pluralDisplayName: "sourceBufferEntry",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkGovernorPolicyGatesAssessment = defineLink({
-  apiName: "governorPolicyGatesAssessment",
-  one: {
-    object: objIntelGovernorPolicy,
-    metadata: {
-      apiName: "gatedAssessments",
-      displayName: "gatedAssessments",
-      pluralDisplayName: "gatedAssessments",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objIntelAssessment,
-    metadata: {
-      apiName: "governingPolicy",
-      displayName: "governingPolicy",
-      pluralDisplayName: "governingPolicy",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkAssessmentContainsPhase = defineLink({
-  apiName: "assessmentContainsPhase",
+export const linkSynthesizedFromPhase = defineLink({
+  apiName: "synthesizedFromPhase",
   one: {
     object: objIntelAssessment,
     metadata: {
-      apiName: "synthesisPhases",
-      displayName: "synthesisPhases",
-      pluralDisplayName: "synthesisPhases",
+      apiName: "phases",
+      displayName: "phases",
+      pluralDisplayName: "phases",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSynthesisPhase,
     metadata: {
-      apiName: "parentAssessment",
-      displayName: "parentAssessment",
-      pluralDisplayName: "parentAssessment",
+      apiName: "assessment",
+      displayName: "assessment",
+      pluralDisplayName: "assessment",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkStorePersistsDatomRecord = defineLink({
-  apiName: "storePersistsDatomRecord",
+export const linkGovernedByPolicy = defineLink({
+  apiName: "governedByPolicy",
   one: {
+    object: objIntelAssessment,
+    metadata: {
+      apiName: "policies",
+      displayName: "policies",
+      pluralDisplayName: "policies",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIntelGovernorPolicy,
+    metadata: {
+      apiName: "assessment",
+      displayName: "assessment",
+      pluralDisplayName: "assessment",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCommittedAsDatom = defineLink({
+  apiName: "committedAsDatom",
+  one: {
+    object: objIntelAssessment,
+    metadata: {
+      apiName: "datomRecords",
+      displayName: "datomRecords",
+      pluralDisplayName: "datomRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objStoreDatomRecord,
     metadata: {
-      apiName: "bufferEntries",
-      displayName: "bufferEntries",
-      pluralDisplayName: "bufferEntries",
+      apiName: "assessment",
+      displayName: "assessment",
+      pluralDisplayName: "assessment",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkProcessedInPhase = defineLink({
+  apiName: "processedInPhase",
+  one: {
+    object: objIntelBufferEntry,
+    metadata: {
+      apiName: "phases",
+      displayName: "phases",
+      pluralDisplayName: "phases",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSynthesisPhase,
+    metadata: {
+      apiName: "bufferEntry",
+      displayName: "bufferEntry",
+      pluralDisplayName: "bufferEntry",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "yomiNewsIntelligenceToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "yomiNewsIntelligenceGovernedRecords",
+      displayName: "yomiNewsIntelligenceGovernedRecords",
+      pluralDisplayName: "yomiNewsIntelligenceGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objIntelBufferEntry,
     metadata: {
-      apiName: "storeRecord",
-      displayName: "storeRecord",
-      pluralDisplayName: "storeRecord",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "yomiNewsIntelligenceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "yomiNewsIntelligenceDomainItems",
+      displayName: "yomiNewsIntelligenceDomainItems",
+      pluralDisplayName: "yomiNewsIntelligenceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIntelBufferEntry,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionIngestMirrorEntry = defineCreateObjectAction({
   objectType: objIntelBufferEntry,
   apiName: "ingest-mirror-entry",
   displayName: "Ingest Mirror Entry",
-  description: "Capture a raw news item from a Kawaraban mirror into the internal Intel buffer, never writing to the public Datom log.",
+  description: "Ingest a new Kawaraban mirror entry into the Yomi internal intelligence buffer.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    sourceUri: reqStr(),
     rawText: reqStr(),
-    sourceMirrorId: reqStr(),
     ingestedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -357,7 +467,7 @@ export const actionSynthesizeAssessment = defineCreateObjectAction({
   objectType: objIntelAssessment,
   apiName: "synthesize-assessment",
   displayName: "Synthesize Assessment",
-  description: "Run the Intel-LLM synthesis pipeline over buffered entries to produce an attributed intel assessment in Yomi's voice.",
+  description: "Run the IntelGovernor synthesis pipeline to produce a candidate intel assessment from buffered entries.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -376,7 +486,7 @@ export const actionPublishAssessment = defineCreateObjectAction({
   objectType: objIntelAssessment,
   apiName: "publish-assessment",
   displayName: "Publish Assessment",
-  description: "Autonomously publish a synthesized assessment to the feed, gated by credibility, priority, and catastrophe-veto checks.",
+  description: "Autonomously publish an assessment after passing credibility, priority, and catastrophe-veto gates.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -395,13 +505,13 @@ export const actionUpdateGovernorPolicy = defineCreateObjectAction({
   objectType: objIntelGovernorPolicy,
   apiName: "update-governor-policy",
   displayName: "Update Governor Policy",
-  description: "Revise the IntelGovernor policy thresholds for credibility, priority, and catastrophe-veto gating.",
+  description: "Update the IntelGovernor policy including egress posture, thresholds, and catastrophe-veto settings.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    minCredibilityThreshold: reqDbl(),
-    minPriorityThreshold: reqDbl(),
+    policyVersion: reqStr(),
     catastropheVetoEnabled: reqBool(),
+    minCredibilityThreshold: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -414,13 +524,13 @@ export const actionAssertStoreDatom = defineCreateObjectAction({
   objectType: objStoreDatomRecord,
   apiName: "assert-store-datom",
   displayName: "Assert Store Datom",
-  description: "Assert a new datom fact into the kotoba Datom log for internal state persistence.",
+  description: "Assert a new Datom record into the public G4 log with validation digest binding.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    datomKey: reqStr(),
-    datomValue: reqStr(),
+    datomCid: reqStr(),
     assertedAt: reqTs(),
+    isCommitted: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

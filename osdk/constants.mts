@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.yominewsintelligence" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiYomi" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Yomi News Intelligence Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the Yomi news-intelligence artificial organism that ingests kawaraban news mirrors, runs IntelGovernor-gated LLM synthesis, and autonomously publishes attributed intel assessments." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for the Yomi news-intelligence artificial organism that ingests kawaraban mirror entries, synthesizes intel assessments via an IntelGovernor, and autonomously publishes attributed assessments" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "yomiNewsIntelligenceToRepositoryAnchor",
+    "fromObject": "IntelBufferEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "yomiNewsIntelligenceToCanonicalParent",
+    "fromObject": "IntelBufferEntry",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
 export const SDK_PACKAGE_NAME = "@itonami/yomi-news-intelligence-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -17,12 +39,12 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "KawarabanMirror": "entityId",
   "IntelBufferEntry": "entityId",
   "IntelAssessment": "entityId",
   "IntelGovernorPolicy": "entityId",
   "SynthesisPhase": "entityId",
-  "StoreDatomRecord": "entityId"
+  "StoreDatomRecord": "entityId",
+  "KawarabanMirrorEntry": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "ingest-mirror-entry": {

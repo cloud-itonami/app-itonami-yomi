@@ -2,7 +2,7 @@
   "actionTypes": {
     "assert-store-datom": {
       "apiName": "assert-store-datom",
-      "description": "Assert a new datom fact into the kotoba Datom log for internal state persistence.",
+      "description": "Assert a new Datom record into the public G4 log with validation digest binding.",
       "displayName": "Assert Store Datom",
       "operations": [
         {
@@ -20,6 +20,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -29,21 +38,12 @@
           "required": true,
           "typeClasses": []
         },
-        "datomKey": {
+        "datomCid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DatomKey",
-          "required": true,
-          "typeClasses": []
-        },
-        "datomValue": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DatomValue",
+          "displayName": "DatomCid",
           "required": true,
           "typeClasses": []
         },
@@ -127,12 +127,30 @@
             }
           }
         },
-        "retracted": {
+        "isCommitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "Retracted",
+          "displayName": "IsCommitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -160,7 +178,7 @@
     },
     "ingest-mirror-entry": {
       "apiName": "ingest-mirror-entry",
-      "description": "Capture a raw news item from a Kawaraban mirror into the internal Intel buffer, never writing to the public Datom log.",
+      "description": "Ingest a new Kawaraban mirror entry into the Yomi internal intelligence buffer.",
       "displayName": "Ingest Mirror Entry",
       "operations": [
         {
@@ -169,6 +187,24 @@
         }
       ],
       "parameters": {
+        "bufferDepth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "BufferDepth",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -267,6 +303,24 @@
           "required": true,
           "typeClasses": []
         },
+        "mirrorEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MirrorEntryId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "rawText": {
           "dataType": {
             "type": "string"
@@ -276,12 +330,21 @@
           "required": true,
           "typeClasses": []
         },
-        "sourceMirrorId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceMirrorId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceUri": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceUri",
           "required": true,
           "typeClasses": []
         },
@@ -302,15 +365,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "wordCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "WordCount",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.ingest-mirror-entry",
@@ -318,7 +372,7 @@
     },
     "publish-assessment": {
       "apiName": "publish-assessment",
-      "description": "Autonomously publish a synthesized assessment to the feed, gated by credibility, priority, and catastrophe-veto checks.",
+      "description": "Autonomously publish an assessment after passing credibility, priority, and catastrophe-veto gates.",
       "displayName": "Publish Assessment",
       "operations": [
         {
@@ -334,6 +388,15 @@
           "description": "",
           "displayName": "AssessmentText",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -443,6 +506,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "priorityScore": {
           "dataType": {
             "type": "double"
@@ -458,6 +530,24 @@
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "synthesisPhaseId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SynthesisPhaseId",
           "required": false,
           "typeClasses": []
         },
@@ -485,7 +575,7 @@
     },
     "synthesize-assessment": {
       "apiName": "synthesize-assessment",
-      "description": "Run the Intel-LLM synthesis pipeline over buffered entries to produce an attributed intel assessment in Yomi's voice.",
+      "description": "Run the IntelGovernor synthesis pipeline to produce a candidate intel assessment from buffered entries.",
       "displayName": "Synthesize Assessment",
       "operations": [
         {
@@ -501,6 +591,15 @@
           "description": "",
           "displayName": "AssessmentText",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -610,6 +709,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "priorityScore": {
           "dataType": {
             "type": "double"
@@ -625,6 +733,24 @@
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "synthesisPhaseId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SynthesisPhaseId",
           "required": false,
           "typeClasses": []
         },
@@ -652,7 +778,7 @@
     },
     "update-governor-policy": {
       "apiName": "update-governor-policy",
-      "description": "Revise the IntelGovernor policy thresholds for credibility, priority, and catastrophe-veto gating.",
+      "description": "Update the IntelGovernor policy including egress posture, thresholds, and catastrophe-veto settings.",
       "displayName": "Update Governor Policy",
       "operations": [
         {
@@ -661,6 +787,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "catastropheVetoEnabled": {
           "dataType": {
             "type": "boolean"
@@ -774,7 +909,16 @@
           },
           "description": "",
           "displayName": "MinPriorityThreshold",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "policyVersion": {
@@ -783,6 +927,15 @@
           },
           "description": "",
           "displayName": "PolicyVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -811,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-yomi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "IntelAssessment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -930,29 +1075,27 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceBufferEntry",
-          "cardinality": "ONE",
-          "displayName": "sourceBufferEntry",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IntelBufferEntry.buffer-entry-yields-assessment.IntelAssessment",
-          "objectTypeApiName": "IntelBufferEntry",
+          "apiName": "phases",
+          "cardinality": "MANY",
+          "displayName": "phases",
+          "linkTypeRid": "ri.IntelAssessment.synthesized-from-phase.SynthesisPhase",
+          "objectTypeApiName": "SynthesisPhase",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingPolicy",
-          "cardinality": "ONE",
-          "displayName": "governingPolicy",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IntelGovernorPolicy.governor-policy-gates-assessment.IntelAssessment",
+          "apiName": "policies",
+          "cardinality": "MANY",
+          "displayName": "policies",
+          "linkTypeRid": "ri.IntelAssessment.governed-by-policy.IntelGovernorPolicy",
           "objectTypeApiName": "IntelGovernorPolicy",
           "status": "ACTIVE"
         },
         {
-          "apiName": "synthesisPhases",
+          "apiName": "datomRecords",
           "cardinality": "MANY",
-          "displayName": "synthesisPhases",
-          "linkTypeRid": "ri.IntelAssessment.assessment-contains-phase.SynthesisPhase",
-          "objectTypeApiName": "SynthesisPhase",
+          "displayName": "datomRecords",
+          "linkTypeRid": "ri.IntelAssessment.committed-as-datom.StoreDatomRecord",
+          "objectTypeApiName": "StoreDatomRecord",
           "status": "ACTIVE"
         }
       ],
@@ -976,6 +1119,18 @@
             },
             "displayName": "AssessmentText",
             "rid": "ri.IntelAssessment.assessmentText",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IntelAssessment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1066,6 +1221,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IntelAssessment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "priorityScore": {
             "dataType": {
               "type": "double"
@@ -1084,6 +1251,30 @@
             },
             "displayName": "PublishedAt",
             "rid": "ri.IntelAssessment.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IntelAssessment.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "synthesisPhaseId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SynthesisPhaseId",
+            "rid": "ri.IntelAssessment.synthesisPhaseId",
             "status": {
               "type": "active"
             },
@@ -1124,7 +1315,7 @@
     "IntelBufferEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1133,29 +1324,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceMirror",
+          "apiName": "mirrorEntry",
           "cardinality": "ONE",
-          "displayName": "sourceMirror",
+          "displayName": "mirrorEntry",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KawarabanMirror.mirror-ingests-buffer-entry.IntelBufferEntry",
-          "objectTypeApiName": "KawarabanMirror",
+          "linkTypeRid": "ri.KawarabanMirrorEntry.mirrored-by-buffer.IntelBufferEntry",
+          "objectTypeApiName": "KawarabanMirrorEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "assessments",
+          "apiName": "phases",
           "cardinality": "MANY",
-          "displayName": "assessments",
-          "linkTypeRid": "ri.IntelBufferEntry.buffer-entry-yields-assessment.IntelAssessment",
-          "objectTypeApiName": "IntelAssessment",
+          "displayName": "phases",
+          "linkTypeRid": "ri.IntelBufferEntry.processed-in-phase.SynthesisPhase",
+          "objectTypeApiName": "SynthesisPhase",
           "status": "ACTIVE"
         },
         {
-          "apiName": "storeRecord",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "storeRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.StoreDatomRecord.store-persists-datom-record.IntelBufferEntry",
-          "objectTypeApiName": "StoreDatomRecord",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yomi-news-intelligence-to-repository-anchor.IntelBufferEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yomi-news-intelligence-to-canonical-parent.IntelBufferEntry",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1163,7 +1363,7 @@
         "aliases": [],
         "apiName": "IntelBufferEntry",
         "datasources": [],
-        "description": "A single raw news item held exclusively in Yomi's internal buffer, never exposed in the public Datom log.",
+        "description": "A raw news item ingested from the kawaraban mirror into Yomi's internal buffer, never exposed in the public Datom log.",
         "displayName": "Intel Buffer Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1173,6 +1373,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "bufferDepth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "BufferDepth",
+            "rid": "ri.IntelBufferEntry.bufferDepth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IntelBufferEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1245,6 +1469,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "mirrorEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MirrorEntryId",
+            "rid": "ri.IntelBufferEntry.mirrorEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IntelBufferEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "rawText": {
             "dataType": {
               "type": "string"
@@ -1257,12 +1505,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceMirrorId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceMirrorId",
-            "rid": "ri.IntelBufferEntry.sourceMirrorId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IntelBufferEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceUri": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceUri",
+            "rid": "ri.IntelBufferEntry.sourceUri",
             "status": {
               "type": "active"
             },
@@ -1292,18 +1552,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "wordCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "WordCount",
-            "rid": "ri.IntelBufferEntry.wordCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.IntelBufferEntry",
@@ -1315,7 +1563,7 @@
     "IntelGovernorPolicy": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1324,10 +1572,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "gatedAssessments",
-          "cardinality": "MANY",
-          "displayName": "gatedAssessments",
-          "linkTypeRid": "ri.IntelGovernorPolicy.governor-policy-gates-assessment.IntelAssessment",
+          "apiName": "assessment",
+          "cardinality": "ONE",
+          "displayName": "assessment",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.IntelAssessment.governed-by-policy.IntelGovernorPolicy",
           "objectTypeApiName": "IntelAssessment",
           "status": "ACTIVE"
         }
@@ -1336,8 +1585,8 @@
         "aliases": [],
         "apiName": "IntelGovernorPolicy",
         "datasources": [],
-        "description": "The governance policy configuration that bounds Yomi's autonomous publication behavior via credibility, priority, and catastrophe-veto gates.",
-        "displayName": "IntelGovernor Policy",
+        "description": "Governance policy governing the IntelGovernor's execution bounds, egress posture, and catastrophe-veto content scan.",
+        "displayName": "Intel Governor Policy",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1346,6 +1595,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IntelGovernorPolicy.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "catastropheVetoEnabled": {
             "dataType": {
               "type": "boolean"
@@ -1442,12 +1703,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IntelGovernorPolicy.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "policyVersion": {
             "dataType": {
               "type": "string"
             },
             "displayName": "PolicyVersion",
             "rid": "ri.IntelGovernorPolicy.policyVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IntelGovernorPolicy.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1485,10 +1770,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "KawarabanMirror": {
+    "KawarabanMirrorEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1500,17 +1785,17 @@
           "apiName": "bufferEntries",
           "cardinality": "MANY",
           "displayName": "bufferEntries",
-          "linkTypeRid": "ri.KawarabanMirror.mirror-ingests-buffer-entry.IntelBufferEntry",
+          "linkTypeRid": "ri.KawarabanMirrorEntry.mirrored-by-buffer.IntelBufferEntry",
           "objectTypeApiName": "IntelBufferEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "KawarabanMirror",
+        "apiName": "KawarabanMirrorEntry",
         "datasources": [],
-        "description": "A news mirror feed subscribed to by Yomi, representing the medium through which raw world events are ingested.",
-        "displayName": "Kawaraban Mirror",
+        "description": "A mirrored news item from the Kawaraban medium that Yomi subscribes to for intelligence ingestion.",
+        "displayName": "Kawaraban Mirror Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1519,12 +1804,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KawarabanMirrorEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "category": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Category",
+            "rid": "ri.KawarabanMirrorEntry.category",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.KawarabanMirror.createdAt",
+            "rid": "ri.KawarabanMirrorEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -1536,7 +1845,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.KawarabanMirror.egressPermitted",
+            "rid": "ri.KawarabanMirrorEntry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1548,7 +1857,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.KawarabanMirror.entityId",
+            "rid": "ri.KawarabanMirrorEntry.entityId",
             "status": {
               "type": "active"
             },
@@ -1560,7 +1869,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.KawarabanMirror.executionMode",
+            "rid": "ri.KawarabanMirrorEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -1572,43 +1881,19 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.KawarabanMirror.governanceStatus",
+            "rid": "ri.KawarabanMirrorEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ingestionIntervalMs": {
+          "headline": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "IngestionIntervalMs",
-            "rid": "ri.KawarabanMirror.ingestionIntervalMs",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.KawarabanMirror.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastSyncedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastSyncedAt",
-            "rid": "ri.KawarabanMirror.lastSyncedAt",
+            "displayName": "Headline",
+            "rid": "ri.KawarabanMirrorEntry.headline",
             "status": {
               "type": "active"
             },
@@ -1620,7 +1905,43 @@
               "type": "string"
             },
             "displayName": "MirrorUri",
-            "rid": "ri.KawarabanMirror.mirrorUri",
+            "rid": "ri.KawarabanMirrorEntry.mirrorUri",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "mirroredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "MirroredAt",
+            "rid": "ri.KawarabanMirrorEntry.mirroredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KawarabanMirrorEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KawarabanMirrorEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1632,7 +1953,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.KawarabanMirror.updatedAt",
+            "rid": "ri.KawarabanMirrorEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1644,7 +1965,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.KawarabanMirror.validationDigest",
+            "rid": "ri.KawarabanMirrorEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1652,7 +1973,7 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.KawarabanMirror",
+        "rid": "ri.KawarabanMirrorEntry",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
@@ -1661,7 +1982,7 @@
     "StoreDatomRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1670,11 +1991,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "bufferEntries",
-          "cardinality": "MANY",
-          "displayName": "bufferEntries",
-          "linkTypeRid": "ri.StoreDatomRecord.store-persists-datom-record.IntelBufferEntry",
-          "objectTypeApiName": "IntelBufferEntry",
+          "apiName": "assessment",
+          "cardinality": "ONE",
+          "displayName": "assessment",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.IntelAssessment.committed-as-datom.StoreDatomRecord",
+          "objectTypeApiName": "IntelAssessment",
           "status": "ACTIVE"
         }
       ],
@@ -1682,7 +2004,7 @@
         "aliases": [],
         "apiName": "StoreDatomRecord",
         "datasources": [],
-        "description": "A record in the kotoba Datom log representing persisted state for Yomi's internal store operations.",
+        "description": "A record in the public Datom log (G4) representing committed state assertions from the Yomi organism.",
         "displayName": "Store Datom Record",
         "icon": {
           "color": "#2D72D2",
@@ -1704,6 +2026,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StoreDatomRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1716,24 +2050,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "datomKey": {
+          "datomCid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DatomKey",
-            "rid": "ri.StoreDatomRecord.datomKey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "datomValue": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DatomValue",
-            "rid": "ri.StoreDatomRecord.datomValue",
+            "displayName": "DatomCid",
+            "rid": "ri.StoreDatomRecord.datomCid",
             "status": {
               "type": "active"
             },
@@ -1788,12 +2110,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retracted": {
+          "isCommitted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "Retracted",
-            "rid": "ri.StoreDatomRecord.retracted",
+            "displayName": "IsCommitted",
+            "rid": "ri.StoreDatomRecord.isCommitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StoreDatomRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StoreDatomRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1834,7 +2180,7 @@
     "SynthesisPhase": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1843,12 +2189,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentAssessment",
+          "apiName": "assessment",
           "cardinality": "ONE",
-          "displayName": "parentAssessment",
+          "displayName": "assessment",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IntelAssessment.assessment-contains-phase.SynthesisPhase",
+          "linkTypeRid": "ri.IntelAssessment.synthesized-from-phase.SynthesisPhase",
           "objectTypeApiName": "IntelAssessment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "bufferEntry",
+          "cardinality": "ONE",
+          "displayName": "bufferEntry",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.IntelBufferEntry.processed-in-phase.SynthesisPhase",
+          "objectTypeApiName": "IntelBufferEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1856,7 +2211,7 @@
         "aliases": [],
         "apiName": "SynthesisPhase",
         "datasources": [],
-        "description": "A discrete phase in the Intel-LLM synthesis pipeline, tracking the progression of assessment generation.",
+        "description": "A discrete phase in the synthesis pipeline that transforms buffer entries into candidate assessments.",
         "displayName": "Synthesis Phase",
         "icon": {
           "color": "#2D72D2",
@@ -1866,6 +2221,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SynthesisPhase.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1914,6 +2281,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entriesProcessed": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EntriesProcessed",
+            "rid": "ri.SynthesisPhase.entriesProcessed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1938,12 +2317,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSuccessful": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsSuccessful",
-            "rid": "ri.SynthesisPhase.isSuccessful",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SynthesisPhase.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1962,12 +2341,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SynthesisPhase.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "startedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "StartedAt",
             "rid": "ri.SynthesisPhase.startedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.SynthesisPhase.status",
             "status": {
               "type": "active"
             },
@@ -2004,54 +2407,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yomiNewsIntelligenceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "yomiNewsIntelligenceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yomi-news-intelligence-to-repository-anchor.IntelBufferEntry",
+          "objectTypeApiName": "IntelBufferEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yomiNewsIntelligenceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "yomiNewsIntelligenceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yomi-news-intelligence-to-canonical-parent.IntelBufferEntry",
+          "objectTypeApiName": "IntelBufferEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiYomi",
-    "description": "Ontology for the Yomi news-intelligence artificial organism that ingests kawaraban news mirrors, runs IntelGovernor-gated LLM synthesis, and autonomously publishes attributed intel assessments.",
+    "description": "Ontology for the Yomi news-intelligence artificial organism that ingests kawaraban mirror entries, synthesizes intel assessments via an IntelGovernor, and autonomously publishes attributed assessments",
     "displayName": "Yomi News Intelligence Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yomi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

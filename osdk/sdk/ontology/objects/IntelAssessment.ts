@@ -1,9 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IntelBufferEntry } from './IntelBufferEntry.js';
-import type { IntelGovernorPolicy } from './IntelGovernorPolicy.js';
 import type { SynthesisPhase } from './SynthesisPhase.js';
+import type { IntelGovernorPolicy } from './IntelGovernorPolicy.js';
+import type { StoreDatomRecord } from './StoreDatomRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,6 +20,7 @@ import type {
 export namespace IntelAssessment {
   export type PropertyKeys =
     | 'assessmentText'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'credibilityScore'
     | 'egressPermitted'
@@ -27,15 +28,18 @@ export namespace IntelAssessment {
     | 'executionMode'
     | 'governanceStatus'
     | 'isPublished'
+    | 'ontologyVerificationState'
     | 'priorityScore'
     | 'publishedAt'
+    | 'repositoryAnchorId'
+    | 'synthesisPhaseId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingPolicy: $SingleLinkAccessor<IntelGovernorPolicy>;
-    readonly sourceBufferEntry: $SingleLinkAccessor<IntelBufferEntry>;
-    readonly synthesisPhases: SynthesisPhase.ObjectSet;
+    readonly datomRecords: StoreDatomRecord.ObjectSet;
+    readonly phases: SynthesisPhase.ObjectSet;
+    readonly policies: IntelGovernorPolicy.ObjectSet;
   }
 
   export interface Props {
@@ -45,6 +49,12 @@ export namespace IntelAssessment {
      *   display name: 'AssessmentText'
      */
     readonly assessmentText: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,6 +100,12 @@ export namespace IntelAssessment {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PriorityScore'
      */
     readonly priorityScore: $PropType['double'] | undefined;
@@ -99,6 +115,18 @@ export namespace IntelAssessment {
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SynthesisPhaseId'
+     */
+    readonly synthesisPhaseId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -150,15 +178,15 @@ export interface IntelAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingPolicy: $ObjectMetadata.Link<IntelGovernorPolicy, false>;
-      sourceBufferEntry: $ObjectMetadata.Link<IntelBufferEntry, false>;
-      synthesisPhases: $ObjectMetadata.Link<SynthesisPhase, true>;
+      datomRecords: $ObjectMetadata.Link<StoreDatomRecord, true>;
+      phases: $ObjectMetadata.Link<SynthesisPhase, true>;
+      policies: $ObjectMetadata.Link<IntelGovernorPolicy, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,6 +198,12 @@ export interface IntelAssessment extends $ObjectTypeDefinition {
        *   display name: 'AssessmentText'
        */
       assessmentText: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,6 +249,12 @@ export interface IntelAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PriorityScore'
        */
       priorityScore: $PropertyDef<'double', 'nullable', 'single'>;
@@ -224,6 +264,18 @@ export interface IntelAssessment extends $ObjectTypeDefinition {
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SynthesisPhaseId'
+       */
+      synthesisPhaseId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

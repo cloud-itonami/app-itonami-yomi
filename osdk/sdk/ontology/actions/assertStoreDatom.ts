@@ -17,20 +17,20 @@ export namespace assertStoreDatom {
       nullable: false;
       type: 'timestamp';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    datomKey: {
-      displayName: 'DatomKey';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    datomValue: {
-      displayName: 'DatomValue';
+    datomCid: {
+      displayName: 'DatomCid';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,11 +59,23 @@ export namespace assertStoreDatom {
       nullable: false;
       type: 'string';
     };
-    retracted: {
-      displayName: 'Retracted';
+    isCommitted: {
+      displayName: 'IsCommitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,16 +92,16 @@ export namespace assertStoreDatom {
   };
 
   /**
-   * Assert a new datom fact into the kotoba Datom log for internal state persistence.
+   * Assert a new Datom record into the public G4 log with validation digest binding.
    */
   export interface Params {
     readonly assertedAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly datomKey: ActionParam.PrimitiveType<'string'>;
-
-    readonly datomValue: ActionParam.PrimitiveType<'string'>;
+    readonly datomCid: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,7 +111,11 @@ export namespace assertStoreDatom {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly retracted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isCommitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace assertStoreDatom {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assert a new datom fact into the kotoba Datom log for internal state persistence.
+     * Assert a new Datom record into the public G4 log with validation digest binding.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assertStoreDatom.Params,
@@ -124,28 +140,30 @@ export namespace assertStoreDatom {
 }
 
 /**
- * Assert a new datom fact into the kotoba Datom log for internal state persistence.
+ * Assert a new Datom record into the public G4 log with validation digest binding.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"timestamp">} assertedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} datomKey
- * @param {ActionParam.PrimitiveType<"string">} datomValue
+ * @param {ActionParam.PrimitiveType<"string">} datomCid
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [retracted]
+ * @param {ActionParam.PrimitiveType<"boolean">} isCommitted
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface assertStoreDatom extends ActionDefinition<assertStoreDatom.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assertStoreDatom';
-    description: 'Assert a new datom fact into the kotoba Datom log for internal state persistence.';
+    description: 'Assert a new Datom record into the public G4 log with validation digest binding.';
     displayName: 'Assert Store Datom';
     modifiedEntities: {
       StoreDatomRecord: {

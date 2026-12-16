@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-yomi")
   (:iri-base "https://itonami.cloud/ns/yomi-news-intelligence#")
-
-  (class :yomi-news-intelligence/KawarabanMirror
-    (:extends [:kotoba/Resource])
-    (:implements [:yomi-news-intelligence/DomainGovernedArtifact])
-    (:primary-key :yomi-news-intelligence/entityId)
-    (:required [:yomi-news-intelligence/entityId :yomi-news-intelligence/mirrorUri :yomi-news-intelligence/ingestionIntervalMs :yomi-news-intelligence/isActive :yomi-news-intelligence/lastSyncedAt])
-    (:invariant "No assessment may be published unless it passes all three gates: credibilityScore >= minCredibilityThreshold, priorityScore >= minPriorityTh")
-    (:meaning "Governance authority that bounds autonomous publication via credibility, priority, and catastrophe-veto gates"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :yomi-news-intelligence/IntelBufferEntry
     (:extends [:kotoba/Resource])
-    (:implements [:yomi-news-intelligence/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yomi-news-intelligence/entityId)
-    (:required [:yomi-news-intelligence/entityId :yomi-news-intelligence/rawText :yomi-news-intelligence/sourceMirrorId :yomi-news-intelligence/ingestedAt :yomi-news-intelligence/wordCount])
-    (:invariant "Buffer entries exist only in Yomi's internal state and are never asserted as public datoms; buffer lifetime is bounded by synthesis completi")
-    (:meaning "Private internal buffer holding raw kawaraban text exclusively for synthesis, never exposed in the public Datom log (G4)"))
+    (:required [:yomi-news-intelligence/entityId :yomi-news-intelligence/sourceUri :yomi-news-intelligence/rawText :yomi-news-intelligence/ingestedAt :yomi-news-intelligence/mirrorEntryId :yomi-news-intelligence/bufferDepth])
+    (:invariant "An IntelAssessment may only be published when its credibilityScore >= minCredibilityThreshold AND priorityScore >= minPriorityThreshold AND")
+    (:meaning "Governs the IntelGovernor execution bounds and catastrophe-veto enforcement for all assessment synthesis."))
 
   (class :yomi-news-intelligence/IntelAssessment
     (:extends [:kotoba/Resource])
-    (:implements [:yomi-news-intelligence/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yomi-news-intelligence/entityId)
-    (:required [:yomi-news-intelligence/entityId :yomi-news-intelligence/assessmentText :yomi-news-intelligence/credibilityScore :yomi-news-intelligence/priorityScore :yomi-news-intelligence/publishedAt :yomi-news-intelligence/isPublished])
-    (:invariant "Each assessment must traverse all synthesis phases in order; if any phase fails (isSuccessful = false), the assessment is discarded and not")
-    (:meaning "Multi-phase Intel-LLM pipeline that transforms raw buffer entries into attributed assessments"))
+    (:required [:yomi-news-intelligence/entityId :yomi-news-intelligence/assessmentText :yomi-news-intelligence/credibilityScore :yomi-news-intelligence/priorityScore :yomi-news-intelligence/publishedAt :yomi-news-intelligence/isPublished :yomi-news-intelligence/synthesisPhaseId])
+    (:invariant "A StoreDatomRecord may only be committed when its validationDigest matches the SHA-256 digest computed from the assessment payload and execu")
+    (:meaning "Enforces Datom log integrity and validation digest binding for committed state assertions."))
 
   (class :yomi-news-intelligence/IntelGovernorPolicy
     (:extends [:kotoba/Resource])
-    (:implements [:yomi-news-intelligence/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yomi-news-intelligence/entityId)
-    (:required [:yomi-news-intelligence/entityId :yomi-news-intelligence/minCredibilityThreshold :yomi-news-intelligence/minPriorityThreshold :yomi-news-intelligence/catastropheVetoEnabled :yomi-news-intelligence/policyVersion])
-    (:invariant "Publication is autonomous by default per ADR-2606281500; no external operator approval is required, but all three gates must pass before the")
-    (:meaning "Autonomous publication decision point that evaluates an assessment against governor policy thresholds"))
+    (:required [:yomi-news-intelligence/entityId :yomi-news-intelligence/policyVersion :yomi-news-intelligence/catastropheVetoEnabled :yomi-news-intelligence/minCredibilityThreshold :yomi-news-intelligence/minPriorityThreshold])
+    (:invariant "A SynthesisPhase may only transition to completed status when all associated IntelBufferEntry records have been processed and no phase in th")
+    (:meaning "Orchestrates the multi-phase synthesis pipeline from buffer ingestion through assessment generation."))
 
   (class :yomi-news-intelligence/SynthesisPhase
     (:extends [:kotoba/Resource])
-    (:implements [:yomi-news-intelligence/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yomi-news-intelligence/entityId)
-    (:required [:yomi-news-intelligence/entityId :yomi-news-intelligence/phaseName :yomi-news-intelligence/startedAt :yomi-news-intelligence/completedAt :yomi-news-intelligence/isSuccessful])
-    (:invariant "Every datom assertion must carry a valid CID; retracted datoms remain in the log with retracted=true but are excluded from active queries.")
-    (:meaning "Kotoba substrate layer providing CID-addressed fact persistence for Yomi's internal state"))
+    (:required [:yomi-news-intelligence/entityId :yomi-news-intelligence/phaseName :yomi-news-intelligence/startedAt :yomi-news-intelligence/completedAt :yomi-news-intelligence/status :yomi-news-intelligence/entriesProcessed])
+    (:invariant "SynthesisPhase records must be ordered by startedAt and no two phases may overlap in time; each phase's completedAt must be strictly after i")
+    (:meaning "Defines the lifecycle and ordering constraints of synthesis phases within the pipeline."))
 
   (class :yomi-news-intelligence/StoreDatomRecord
     (:extends [:kotoba/Resource])
-    (:implements [:yomi-news-intelligence/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yomi-news-intelligence/entityId)
-    (:required [:yomi-news-intelligence/entityId :yomi-news-intelligence/datomKey :yomi-news-intelligence/datomValue :yomi-news-intelligence/assertedAt :yomi-news-intelligence/retracted])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A record in the kotoba Datom log representing persisted state for Yomi's internal store operations."))
+    (:required [:yomi-news-intelligence/entityId :yomi-news-intelligence/datomCid :yomi-news-intelligence/assertedAt :yomi-news-intelligence/isCommitted])
+    (:invariant "An IntelBufferEntry's rawText field must never be referenced by any StoreDatomRecord; buffer entries are accessible only within the Yomi org")
+    (:meaning "Manages the internal intelligence buffer ensuring raw text is never exposed in the public Datom log."))
 
-  (relation :yomi-news-intelligence/mirrorIngestsBufferEntry
-    (:from :yomi-news-intelligence/KawarabanMirror)
+  (class :yomi-news-intelligence/KawarabanMirrorEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yomi-news-intelligence/entityId)
+    (:required [:yomi-news-intelligence/entityId :yomi-news-intelligence/mirrorUri :yomi-news-intelligence/mirroredAt :yomi-news-intelligence/headline :yomi-news-intelligence/category])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A mirrored news item from the Kawaraban medium that Yomi subscribes to for intelligence ingestion."))
+
+  (relation :yomi-news-intelligence/mirroredByBuffer
+    (:from :yomi-news-intelligence/KawarabanMirrorEntry)
     (:to :yomi-news-intelligence/IntelBufferEntry)
     (:foreign-key :yomi-news-intelligence/entityId))
 
-  (relation :yomi-news-intelligence/bufferEntryYieldsAssessment
-    (:from :yomi-news-intelligence/IntelBufferEntry)
-    (:to :yomi-news-intelligence/IntelAssessment)
-    (:foreign-key :yomi-news-intelligence/entityId))
-
-  (relation :yomi-news-intelligence/governorPolicyGatesAssessment
-    (:from :yomi-news-intelligence/IntelGovernorPolicy)
-    (:to :yomi-news-intelligence/IntelAssessment)
-    (:foreign-key :yomi-news-intelligence/entityId))
-
-  (relation :yomi-news-intelligence/assessmentContainsPhase
+  (relation :yomi-news-intelligence/synthesizedFromPhase
     (:from :yomi-news-intelligence/IntelAssessment)
     (:to :yomi-news-intelligence/SynthesisPhase)
     (:foreign-key :yomi-news-intelligence/entityId))
 
-  (relation :yomi-news-intelligence/storePersistsDatomRecord
-    (:from :yomi-news-intelligence/StoreDatomRecord)
-    (:to :yomi-news-intelligence/IntelBufferEntry)
+  (relation :yomi-news-intelligence/governedByPolicy
+    (:from :yomi-news-intelligence/IntelAssessment)
+    (:to :yomi-news-intelligence/IntelGovernorPolicy)
     (:foreign-key :yomi-news-intelligence/entityId))
+
+  (relation :yomi-news-intelligence/committedAsDatom
+    (:from :yomi-news-intelligence/IntelAssessment)
+    (:to :yomi-news-intelligence/StoreDatomRecord)
+    (:foreign-key :yomi-news-intelligence/entityId))
+
+  (relation :yomi-news-intelligence/processedInPhase
+    (:from :yomi-news-intelligence/IntelBufferEntry)
+    (:to :yomi-news-intelligence/SynthesisPhase)
+    (:foreign-key :yomi-news-intelligence/entityId))
+
+  (cross-relation :yomi-news-intelligence/yomiNewsIntelligenceToRepositoryAnchor
+    (:from :yomi-news-intelligence/IntelBufferEntry)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :yomi-news-intelligence/repositoryAnchorId))
+
+  (cross-relation :yomi-news-intelligence/yomiNewsIntelligenceToCanonicalParent
+    (:from :yomi-news-intelligence/IntelBufferEntry)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :yomi-news-intelligence/canonicalTargetId))
 
   (action :yomi-news-intelligence/ingest-mirror-entry
     (:target :yomi-news-intelligence/IntelBufferEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Capture a raw news item from a Kawaraban mirror into the internal Intel buffer, never writing to the public Datom log."))
+    (:meaning "Ingest a new Kawaraban mirror entry into the Yomi internal intelligence buffer."))
 
   (action :yomi-news-intelligence/synthesize-assessment
     (:target :yomi-news-intelligence/IntelAssessment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Run the Intel-LLM synthesis pipeline over buffered entries to produce an attributed intel assessment in Yomi's voice."))
+    (:meaning "Run the IntelGovernor synthesis pipeline to produce a candidate intel assessment from buffered entries."))
 
   (action :yomi-news-intelligence/publish-assessment
     (:target :yomi-news-intelligence/IntelAssessment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Autonomously publish a synthesized assessment to the feed, gated by credibility, priority, and catastrophe-veto checks."))
+    (:meaning "Autonomously publish an assessment after passing credibility, priority, and catastrophe-veto gates."))
 
   (action :yomi-news-intelligence/update-governor-policy
     (:target :yomi-news-intelligence/IntelGovernorPolicy)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Revise the IntelGovernor policy thresholds for credibility, priority, and catastrophe-veto gating."))
+    (:meaning "Update the IntelGovernor policy including egress posture, thresholds, and catastrophe-veto settings."))
 
   (action :yomi-news-intelligence/assert-store-datom
     (:target :yomi-news-intelligence/StoreDatomRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Assert a new datom fact into the kotoba Datom log for internal state persistence."))
+    (:meaning "Assert a new Datom record into the public G4 log with validation digest binding."))
 
 )

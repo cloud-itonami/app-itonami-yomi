@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IntelBufferEntry } from './IntelBufferEntry.js';
+import type { IntelAssessment } from './IntelAssessment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,19 +18,21 @@ import type {
 export namespace StoreDatomRecord {
   export type PropertyKeys =
     | 'assertedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'datomKey'
-    | 'datomValue'
+    | 'datomCid'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'retracted'
+    | 'isCommitted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly bufferEntries: IntelBufferEntry.ObjectSet;
+    readonly assessment: $SingleLinkAccessor<IntelAssessment>;
   }
 
   export interface Props {
@@ -43,21 +45,21 @@ export namespace StoreDatomRecord {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DatomKey'
+     *   display name: 'DatomCid'
      */
-    readonly datomKey: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatomValue'
-     */
-    readonly datomValue: $PropType['string'] | undefined;
+    readonly datomCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +87,21 @@ export namespace StoreDatomRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Retracted'
+     *   display name: 'IsCommitted'
      */
-    readonly retracted: $PropType['boolean'] | undefined;
+    readonly isCommitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface StoreDatomRecord extends $ObjectTypeDefinition {
     strictProps: StoreDatomRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StoreDatomRecord';
-    description: "A record in the kotoba Datom log representing persisted state for Yomi's internal store operations.";
+    description: 'A record in the public Datom log (G4) representing committed state assertions from the Yomi organism.';
     displayName: 'Store Datom Record';
     icon: {
       type: 'blueprint';
@@ -139,13 +153,13 @@ export interface StoreDatomRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bufferEntries: $ObjectMetadata.Link<IntelBufferEntry, true>;
+      assessment: $ObjectMetadata.Link<IntelAssessment, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,21 +174,21 @@ export interface StoreDatomRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DatomKey'
+       *   display name: 'DatomCid'
        */
-      datomKey: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatomValue'
-       */
-      datomValue: $PropertyDef<'string', 'nullable', 'single'>;
+      datomCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +216,21 @@ export interface StoreDatomRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Retracted'
+       *   display name: 'IsCommitted'
        */
-      retracted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCommitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

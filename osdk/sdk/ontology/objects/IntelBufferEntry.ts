@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KawarabanMirror } from './KawarabanMirror.js';
-import type { IntelAssessment } from './IntelAssessment.js';
-import type { StoreDatomRecord } from './StoreDatomRecord.js';
+import type { KawarabanMirrorEntry } from './KawarabanMirrorEntry.js';
+import type { SynthesisPhase } from './SynthesisPhase.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,25 +20,42 @@ import type {
 
 export namespace IntelBufferEntry {
   export type PropertyKeys =
+    | 'bufferDepth'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'ingestedAt'
+    | 'mirrorEntryId'
+    | 'ontologyVerificationState'
     | 'rawText'
-    | 'sourceMirrorId'
+    | 'repositoryAnchorId'
+    | 'sourceUri'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'wordCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly assessments: IntelAssessment.ObjectSet;
-    readonly sourceMirror: $SingleLinkAccessor<KawarabanMirror>;
-    readonly storeRecord: $SingleLinkAccessor<StoreDatomRecord>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly mirrorEntry: $SingleLinkAccessor<KawarabanMirrorEntry>;
+    readonly phases: SynthesisPhase.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BufferDepth'
+     */
+    readonly bufferDepth: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,15 +95,33 @@ export namespace IntelBufferEntry {
     /**
      *   property status: active
      *
+     *   display name: 'MirrorEntryId'
+     */
+    readonly mirrorEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RawText'
      */
     readonly rawText: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceMirrorId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceMirrorId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceUri'
+     */
+    readonly sourceUri: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -98,12 +134,6 @@ export namespace IntelBufferEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WordCount'
-     */
-    readonly wordCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -134,7 +164,7 @@ export interface IntelBufferEntry extends $ObjectTypeDefinition {
     strictProps: IntelBufferEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IntelBufferEntry';
-    description: "A single raw news item held exclusively in Yomi's internal buffer, never exposed in the public Datom log.";
+    description: "A raw news item ingested from the kawaraban mirror into Yomi's internal buffer, never exposed in the public Datom log.";
     displayName: 'Intel Buffer Entry';
     icon: {
       type: 'blueprint';
@@ -143,20 +173,33 @@ export interface IntelBufferEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessments: $ObjectMetadata.Link<IntelAssessment, true>;
-      sourceMirror: $ObjectMetadata.Link<KawarabanMirror, false>;
-      storeRecord: $ObjectMetadata.Link<StoreDatomRecord, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      mirrorEntry: $ObjectMetadata.Link<KawarabanMirrorEntry, false>;
+      phases: $ObjectMetadata.Link<SynthesisPhase, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BufferDepth'
+       */
+      bufferDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +239,33 @@ export interface IntelBufferEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'MirrorEntryId'
+       */
+      mirrorEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RawText'
        */
       rawText: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceMirrorId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceMirrorId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceUri'
+       */
+      sourceUri: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,12 +278,6 @@ export interface IntelBufferEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WordCount'
-       */
-      wordCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.IntelBufferEntry';
     status: 'ACTIVE';

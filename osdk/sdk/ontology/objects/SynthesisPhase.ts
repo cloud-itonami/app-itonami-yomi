@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IntelAssessment } from './IntelAssessment.js';
+import type { IntelBufferEntry } from './IntelBufferEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,34 @@ import type {
 
 export namespace SynthesisPhase {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'entriesProcessed'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSuccessful'
+    | 'ontologyVerificationState'
     | 'phaseName'
+    | 'repositoryAnchorId'
     | 'startedAt'
+    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentAssessment: $SingleLinkAccessor<IntelAssessment>;
+    readonly assessment: $SingleLinkAccessor<IntelAssessment>;
+    readonly bufferEntry: $SingleLinkAccessor<IntelBufferEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +73,12 @@ export namespace SynthesisPhase {
     /**
      *   property status: active
      *
+     *   display name: 'EntriesProcessed'
+     */
+    readonly entriesProcessed: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,9 +91,9 @@ export namespace SynthesisPhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsSuccessful'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSuccessful: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +103,21 @@ export namespace SynthesisPhase {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'StartedAt'
      */
     readonly startedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface SynthesisPhase extends $ObjectTypeDefinition {
     strictProps: SynthesisPhase.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SynthesisPhase';
-    description: 'A discrete phase in the Intel-LLM synthesis pipeline, tracking the progression of assessment generation.';
+    description: 'A discrete phase in the synthesis pipeline that transforms buffer entries into candidate assessments.';
     displayName: 'Synthesis Phase';
     icon: {
       type: 'blueprint';
@@ -139,18 +169,25 @@ export interface SynthesisPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentAssessment: $ObjectMetadata.Link<IntelAssessment, false>;
+      assessment: $ObjectMetadata.Link<IntelAssessment, false>;
+      bufferEntry: $ObjectMetadata.Link<IntelBufferEntry, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,6 +215,12 @@ export interface SynthesisPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntriesProcessed'
+       */
+      entriesProcessed: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,9 +233,9 @@ export interface SynthesisPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSuccessful'
+       *   display name: 'OntologyVerificationState'
        */
-      isSuccessful: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +245,21 @@ export interface SynthesisPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'StartedAt'
        */
       startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

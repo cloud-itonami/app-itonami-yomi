@@ -17,6 +17,7 @@ import type {
 
 export namespace IntelGovernorPolicy {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'catastropheVetoEnabled'
     | 'createdAt'
     | 'egressPermitted'
@@ -25,15 +26,23 @@ export namespace IntelGovernorPolicy {
     | 'governanceStatus'
     | 'minCredibilityThreshold'
     | 'minPriorityThreshold'
+    | 'ontologyVerificationState'
     | 'policyVersion'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly gatedAssessments: IntelAssessment.ObjectSet;
+    readonly assessment: $SingleLinkAccessor<IntelAssessment>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +94,21 @@ export namespace IntelGovernorPolicy {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PolicyVersion'
      */
     readonly policyVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +151,8 @@ export interface IntelGovernorPolicy extends $ObjectTypeDefinition {
     strictProps: IntelGovernorPolicy.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IntelGovernorPolicy';
-    description: "The governance policy configuration that bounds Yomi's autonomous publication behavior via credibility, priority, and catastrophe-veto gates.";
-    displayName: 'IntelGovernor Policy';
+    description: "Governance policy governing the IntelGovernor's execution bounds, egress posture, and catastrophe-veto content scan.";
+    displayName: 'Intel Governor Policy';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface IntelGovernorPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gatedAssessments: $ObjectMetadata.Link<IntelAssessment, true>;
+      assessment: $ObjectMetadata.Link<IntelAssessment, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +229,21 @@ export interface IntelGovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PolicyVersion'
        */
       policyVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

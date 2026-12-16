@@ -11,10 +11,12 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
+  RepositoryAnchor,
   IntelAssessment,
   IntelBufferEntry,
   IntelGovernorPolicy,
-  KawarabanMirror,
+  KawarabanMirrorEntry,
+  SekaiShushuDomain,
   StoreDatomRecord,
   SynthesisPhase,
 } from './ontology/objects.js';
